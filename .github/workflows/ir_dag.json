@@ -3,8 +3,8 @@
   "ProcessName": "CIPipeline",
   "FileName": "simulink_pipeline.yml",
   "IncrementalPipelineEnabled": true,
-  "StartJobName": "padv_builtin_task_CollectMetrics_EVModeSelection",
-  "EndJobName": "padv_builtin_task_GenerateCode_EVModeSelection",
+  "StartJobName": "ModelMaintainability_EVModeSelection",
+  "EndJobName": "GenerateCode_EVModeSelection",
   "DerivedFolderPath": "derived",
   "ReportOutputPath": "$PROJECTROOT/PA_Results/Report",
   "HasNestedParallelBranches": false,
@@ -18,27 +18,27 @@
     "CheckoutSubmodules": "false",
     "TemplatePath": "./.github/workflows/generic-job.yml",
     "RunprocessCommandOptions": {
-      "Clean": false,
-      "EnableTaskLogging": true,
-      "DiscardDictionaryChanges": [],
-      "Force": false,
       "DeleteOutputs": false,
+      "Clean": false,
       "DryRun": false,
+      "DiscardDictionaryChanges": [],
       "DryRunLicenseCheckout": false,
       "EnableOpenTelemetry": false,
-      "GenerateReport": false,
-      "ExitInBatchMode": false,
-      "ReanalyzeProjectAnalysisIssues": true,
-      "GenerateJUnitForProcess": false,
-      "Isolation": false,
-      "MakeSureOutputArtifactsWriteable": false,
-      "RerunFailedTasks": false,
-      "MarkStale": false,
-      "RerunErroredTasks": false,
-      "RefreshProcessModel": true,
-      "ReportFormat": "pdf",
-      "ReportPath": "ProcessAdvisorReport",
       "RunWithoutSaving": false,
+      "EnableTaskLogging": true,
+      "ExitInBatchMode": false,
+      "Force": false,
+      "ReportPath": "ProcessAdvisorReport",
+      "GenerateJUnitForProcess": false,
+      "GenerateReport": false,
+      "RefreshProcessModel": true,
+      "Isolation": false,
+      "ReanalyzeProjectAnalysisIssues": true,
+      "MakeSureOutputArtifactsWriteable": false,
+      "MarkStale": false,
+      "ReportFormat": "pdf",
+      "RerunErroredTasks": false,
+      "RerunFailedTasks": false,
       "SuppressOutputWhenInteractive": []
     },
     "PipelineArchitecture": "SerialStages",
@@ -71,16 +71,16 @@
     "CacheFallbackBranches": "main"
   },
   "Jobs": {
-    "padv_builtin_task_CollectMetrics_EVModeSelection": {
-      "Name": "padv_builtin_task_CollectMetrics_EVModeSelection",
-      "Tasks": "padv.builtin.task.CollectMetrics|sl_model_file|EXPO26|Models/EVModeSelection.slx",
+    "ModelMaintainability_EVModeSelection": {
+      "Name": "ModelMaintainability_EVModeSelection",
+      "Tasks": "ModelMaintainability|sl_model_file|EXPO26|Models/EVModeSelection.slx",
       "OutputsPaths": [
         "PA_Results/EVModeSelection/metrics",
         "derived"
       ],
-      "JunitFiles": "PA_Results/junit/padv_builtin_task_CollectMetrics_EVModeSelection_JUnit.xml",
+      "JunitFiles": "PA_Results/junit/ModelMaintainability_EVModeSelection_JUnit.xml",
       "PredecessorJobsNames": [],
-      "SuccessorJobsNames": "padv_builtin_task_GenerateSimulinkWebView_EVModeSelection",
+      "SuccessorJobsNames": "ModelingStandards_EVModeSelection",
       "Commands": [
         "padv.util.initSessionDataDictionaryCache();",
         "{{mergeDmrFiles}}",
@@ -100,53 +100,20 @@
       "IsEndJob": false,
       "IsCollectingArtifacts": false,
       "IsCollectingJunitFiles": false,
-      "BranchName": "br_padv_builtin_task_CollectMetrics_EVModeSelection",
-      "DownloadBranchName": "br_padv_builtin_task_CollectMetrics_EVModeSelection",
+      "BranchName": "br_ModelMaintainability_EVModeSelection",
+      "DownloadBranchName": "br_ModelMaintainability_EVModeSelection",
       "MergingSettings": []
     },
-    "padv_builtin_task_GenerateSimulinkWebView_EVModeSelection": {
-      "Name": "padv_builtin_task_GenerateSimulinkWebView_EVModeSelection",
-      "Tasks": "padv.builtin.task.GenerateSimulinkWebView|sl_model_file|EXPO26|Models/EVModeSelection.slx",
-      "OutputsPaths": [
-        "PA_Results/EVModeSelection/webview",
-        "derived"
-      ],
-      "JunitFiles": "PA_Results/junit/padv_builtin_task_GenerateSimulinkWebView_EVModeSelection_JUnit.xml",
-      "PredecessorJobsNames": "padv_builtin_task_CollectMetrics_EVModeSelection",
-      "SuccessorJobsNames": "padv_builtin_task_RunModelStandards_EVModeSelection",
-      "Commands": [
-        "padv.util.initSessionDataDictionaryCache();",
-        "{{mergeDmrFiles}}",
-        "cp=openProject(pwd);",
-        "{{pruneProcessModel}}",
-        "{{runprocess}}",
-        "{{checkOutdatedResults}}",
-        "{{generate-report}}",
-        "cp.close();",
-        "padv.internal.util.poll(@()~cp.isLoaded, 'timeout', inf);",
-        "exit(exitCode);"
-      ],
-      "IsStartingNewBranch": false,
-      "IsMergingJob": false,
-      "IsSplittingJob": false,
-      "IsStartJob": false,
-      "IsEndJob": false,
-      "IsCollectingArtifacts": false,
-      "IsCollectingJunitFiles": false,
-      "BranchName": "br_padv_builtin_task_CollectMetrics_EVModeSelection",
-      "DownloadBranchName": "",
-      "MergingSettings": []
-    },
-    "padv_builtin_task_RunModelStandards_EVModeSelection": {
-      "Name": "padv_builtin_task_RunModelStandards_EVModeSelection",
-      "Tasks": "padv.builtin.task.RunModelStandards|sl_model_file|EXPO26|Models/EVModeSelection.slx",
+    "ModelingStandards_EVModeSelection": {
+      "Name": "ModelingStandards_EVModeSelection",
+      "Tasks": "ModelingStandards|sl_model_file|EXPO26|Models/EVModeSelection.slx",
       "OutputsPaths": [
         "PA_Results/EVModeSelection/model_standards_results",
         "derived"
       ],
-      "JunitFiles": "PA_Results/junit/padv_builtin_task_RunModelStandards_EVModeSelection_JUnit.xml",
-      "PredecessorJobsNames": "padv_builtin_task_GenerateSimulinkWebView_EVModeSelection",
-      "SuccessorJobsNames": "FindAcrossModelClones_EVModeSelection",
+      "JunitFiles": "PA_Results/junit/ModelingStandards_EVModeSelection_JUnit.xml",
+      "PredecessorJobsNames": "ModelMaintainability_EVModeSelection",
+      "SuccessorJobsNames": "Run_Tests_EVModeSelection_EVModeSelection_MIL_TC1",
       "Commands": [
         "padv.util.initSessionDataDictionaryCache();",
         "{{mergeDmrFiles}}",
@@ -166,119 +133,20 @@
       "IsEndJob": false,
       "IsCollectingArtifacts": false,
       "IsCollectingJunitFiles": false,
-      "BranchName": "br_padv_builtin_task_CollectMetrics_EVModeSelection",
+      "BranchName": "br_ModelMaintainability_EVModeSelection",
       "DownloadBranchName": "",
       "MergingSettings": []
     },
-    "FindAcrossModelClones_EVModeSelection": {
-      "Name": "FindAcrossModelClones_EVModeSelection",
-      "Tasks": "FindAcrossModelClones|sl_model_file|EXPO26|Models/EVModeSelection.slx",
-      "OutputsPaths": [
-        "PA_Results/EVModeSelection/findAcrossModelClones",
-        "derived"
-      ],
-      "JunitFiles": "PA_Results/junit/FindAcrossModelClones_EVModeSelection_JUnit.xml",
-      "PredecessorJobsNames": "padv_builtin_task_RunModelStandards_EVModeSelection",
-      "SuccessorJobsNames": "FindLibraryClones_EVModeSelection",
-      "Commands": [
-        "padv.util.initSessionDataDictionaryCache();",
-        "{{mergeDmrFiles}}",
-        "cp=openProject(pwd);",
-        "{{pruneProcessModel}}",
-        "{{runprocess}}",
-        "{{checkOutdatedResults}}",
-        "{{generate-report}}",
-        "cp.close();",
-        "padv.internal.util.poll(@()~cp.isLoaded, 'timeout', inf);",
-        "exit(exitCode);"
-      ],
-      "IsStartingNewBranch": false,
-      "IsMergingJob": false,
-      "IsSplittingJob": false,
-      "IsStartJob": false,
-      "IsEndJob": false,
-      "IsCollectingArtifacts": false,
-      "IsCollectingJunitFiles": false,
-      "BranchName": "br_padv_builtin_task_CollectMetrics_EVModeSelection",
-      "DownloadBranchName": "",
-      "MergingSettings": []
-    },
-    "FindLibraryClones_EVModeSelection": {
-      "Name": "FindLibraryClones_EVModeSelection",
-      "Tasks": "FindLibraryClones|sl_model_file|EXPO26|Models/EVModeSelection.slx",
-      "OutputsPaths": [
-        "PA_Results/EVModeSelection/findLibraryClones",
-        "derived"
-      ],
-      "JunitFiles": "PA_Results/junit/FindLibraryClones_EVModeSelection_JUnit.xml",
-      "PredecessorJobsNames": "FindAcrossModelClones_EVModeSelection",
-      "SuccessorJobsNames": "padv_builtin_task_GenerateSDDReport_EVModeSelection",
-      "Commands": [
-        "padv.util.initSessionDataDictionaryCache();",
-        "{{mergeDmrFiles}}",
-        "cp=openProject(pwd);",
-        "{{pruneProcessModel}}",
-        "{{runprocess}}",
-        "{{checkOutdatedResults}}",
-        "{{generate-report}}",
-        "cp.close();",
-        "padv.internal.util.poll(@()~cp.isLoaded, 'timeout', inf);",
-        "exit(exitCode);"
-      ],
-      "IsStartingNewBranch": false,
-      "IsMergingJob": false,
-      "IsSplittingJob": false,
-      "IsStartJob": false,
-      "IsEndJob": false,
-      "IsCollectingArtifacts": false,
-      "IsCollectingJunitFiles": false,
-      "BranchName": "br_padv_builtin_task_CollectMetrics_EVModeSelection",
-      "DownloadBranchName": "",
-      "MergingSettings": []
-    },
-    "padv_builtin_task_GenerateSDDReport_EVModeSelection": {
-      "Name": "padv_builtin_task_GenerateSDDReport_EVModeSelection",
-      "Tasks": "padv.builtin.task.GenerateSDDReport|sl_model_file|EXPO26|Models/EVModeSelection.slx",
-      "OutputsPaths": [
-        "PA_Results/EVModeSelection/system_design_description",
-        "derived"
-      ],
-      "JunitFiles": "PA_Results/junit/padv_builtin_task_GenerateSDDReport_EVModeSelection_JUnit.xml",
-      "PredecessorJobsNames": "FindLibraryClones_EVModeSelection",
-      "SuccessorJobsNames": "padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MIL_TC1",
-      "Commands": [
-        "padv.util.initSessionDataDictionaryCache();",
-        "{{mergeDmrFiles}}",
-        "cp=openProject(pwd);",
-        "{{pruneProcessModel}}",
-        "{{runprocess}}",
-        "{{checkOutdatedResults}}",
-        "{{generate-report}}",
-        "cp.close();",
-        "padv.internal.util.poll(@()~cp.isLoaded, 'timeout', inf);",
-        "exit(exitCode);"
-      ],
-      "IsStartingNewBranch": false,
-      "IsMergingJob": false,
-      "IsSplittingJob": false,
-      "IsStartJob": false,
-      "IsEndJob": false,
-      "IsCollectingArtifacts": false,
-      "IsCollectingJunitFiles": false,
-      "BranchName": "br_padv_builtin_task_CollectMetrics_EVModeSelection",
-      "DownloadBranchName": "",
-      "MergingSettings": []
-    },
-    "padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MIL_TC1": {
-      "Name": "padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MIL_TC1",
-      "Tasks": "padv.builtin.task.RunTestsPerTestCase|sl_test_case|EXPO26|Tests/test.mldatx|02315532-066f-4a1a-abf1-068b7e7079f9",
+    "Run_Tests_EVModeSelection_EVModeSelection_MIL_TC1": {
+      "Name": "Run_Tests_EVModeSelection_EVModeSelection_MIL_TC1",
+      "Tasks": "Run Tests|sl_test_case|EXPO26|Tests/test.mldatx|02315532-066f-4a1a-abf1-068b7e7079f9",
       "OutputsPaths": [
         "PA_Results/test_results",
         "derived"
       ],
       "JunitFiles": [],
-      "PredecessorJobsNames": "padv_builtin_task_GenerateSDDReport_EVModeSelection",
-      "SuccessorJobsNames": "padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MILvsSIL_TC1",
+      "PredecessorJobsNames": "ModelingStandards_EVModeSelection",
+      "SuccessorJobsNames": "Run_Tests_EVModeSelection_EVModeSelection_MILvsSIL_TC1",
       "Commands": [
         "padv.util.initSessionDataDictionaryCache();",
         "{{mergeDmrFiles}}",
@@ -298,20 +166,20 @@
       "IsEndJob": false,
       "IsCollectingArtifacts": false,
       "IsCollectingJunitFiles": false,
-      "BranchName": "br_padv_builtin_task_CollectMetrics_EVModeSelection",
+      "BranchName": "br_ModelMaintainability_EVModeSelection",
       "DownloadBranchName": "",
       "MergingSettings": []
     },
-    "padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MILvsSIL_TC1": {
-      "Name": "padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MILvsSIL_TC1",
-      "Tasks": "padv.builtin.task.RunTestsPerTestCase|sl_test_case|EXPO26|Tests/test.mldatx|7ed2020d-1097-416f-ba5c-c4d432d9daa3",
+    "Run_Tests_EVModeSelection_EVModeSelection_MILvsSIL_TC1": {
+      "Name": "Run_Tests_EVModeSelection_EVModeSelection_MILvsSIL_TC1",
+      "Tasks": "Run Tests|sl_test_case|EXPO26|Tests/test.mldatx|7ed2020d-1097-416f-ba5c-c4d432d9daa3",
       "OutputsPaths": [
         "PA_Results/test_results",
         "derived"
       ],
       "JunitFiles": [],
-      "PredecessorJobsNames": "padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MIL_TC1",
-      "SuccessorJobsNames": "padv_builtin_task_MergeTestResults_EVModeSelection",
+      "PredecessorJobsNames": "Run_Tests_EVModeSelection_EVModeSelection_MIL_TC1",
+      "SuccessorJobsNames": "MergeTestResults_EVModeSelection",
       "Commands": [
         "padv.util.initSessionDataDictionaryCache();",
         "{{mergeDmrFiles}}",
@@ -331,19 +199,19 @@
       "IsEndJob": false,
       "IsCollectingArtifacts": false,
       "IsCollectingJunitFiles": false,
-      "BranchName": "br_padv_builtin_task_CollectMetrics_EVModeSelection",
+      "BranchName": "br_ModelMaintainability_EVModeSelection",
       "DownloadBranchName": "",
       "MergingSettings": []
     },
-    "padv_builtin_task_MergeTestResults_EVModeSelection": {
-      "Name": "padv_builtin_task_MergeTestResults_EVModeSelection",
-      "Tasks": "padv.builtin.task.MergeTestResults|sl_model_file|EXPO26|Models/EVModeSelection.slx",
+    "MergeTestResults_EVModeSelection": {
+      "Name": "MergeTestResults_EVModeSelection",
+      "Tasks": "MergeTestResults|sl_model_file|EXPO26|Models/EVModeSelection.slx",
       "OutputsPaths": [
         "PA_Results/test_results",
         "derived"
       ],
-      "JunitFiles": "PA_Results/junit/padv_builtin_task_MergeTestResults_EVModeSelection_JUnit.xml",
-      "PredecessorJobsNames": "padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MILvsSIL_TC1",
+      "JunitFiles": "PA_Results/junit/MergeTestResults_EVModeSelection_JUnit.xml",
+      "PredecessorJobsNames": "Run_Tests_EVModeSelection_EVModeSelection_MILvsSIL_TC1",
       "SuccessorJobsNames": "ModelTestingMetrics_EVModeSelection",
       "Commands": [
         "padv.util.initSessionDataDictionaryCache();",
@@ -364,7 +232,7 @@
       "IsEndJob": false,
       "IsCollectingArtifacts": false,
       "IsCollectingJunitFiles": false,
-      "BranchName": "br_padv_builtin_task_CollectMetrics_EVModeSelection",
+      "BranchName": "br_ModelMaintainability_EVModeSelection",
       "DownloadBranchName": "",
       "MergingSettings": []
     },
@@ -376,8 +244,8 @@
         "derived"
       ],
       "JunitFiles": "PA_Results/junit/ModelTestingMetrics_EVModeSelection_JUnit.xml",
-      "PredecessorJobsNames": "padv_builtin_task_MergeTestResults_EVModeSelection",
-      "SuccessorJobsNames": "padv_builtin_task_GenerateCode_EVModeSelection",
+      "PredecessorJobsNames": "MergeTestResults_EVModeSelection",
+      "SuccessorJobsNames": "GenerateCode_EVModeSelection",
       "Commands": [
         "padv.util.initSessionDataDictionaryCache();",
         "{{mergeDmrFiles}}",
@@ -397,19 +265,19 @@
       "IsEndJob": false,
       "IsCollectingArtifacts": false,
       "IsCollectingJunitFiles": false,
-      "BranchName": "br_padv_builtin_task_CollectMetrics_EVModeSelection",
+      "BranchName": "br_ModelMaintainability_EVModeSelection",
       "DownloadBranchName": "",
       "MergingSettings": []
     },
-    "padv_builtin_task_GenerateCode_EVModeSelection": {
-      "Name": "padv_builtin_task_GenerateCode_EVModeSelection",
-      "Tasks": "padv.builtin.task.GenerateCode|sl_model_file|EXPO26|Models/EVModeSelection.slx",
+    "GenerateCode_EVModeSelection": {
+      "Name": "GenerateCode_EVModeSelection",
+      "Tasks": "GenerateCode|sl_model_file|EXPO26|Models/EVModeSelection.slx",
       "OutputsPaths": [
         "Code",
         "derived",
         "$PROJECTROOT/PA_Results/Report"
       ],
-      "JunitFiles": "PA_Results/junit/padv_builtin_task_GenerateCode_EVModeSelection_JUnit.xml",
+      "JunitFiles": "PA_Results/junit/GenerateCode_EVModeSelection_JUnit.xml",
       "PredecessorJobsNames": "ModelTestingMetrics_EVModeSelection",
       "SuccessorJobsNames": [],
       "Commands": [
@@ -431,58 +299,46 @@
       "IsEndJob": true,
       "IsCollectingArtifacts": true,
       "IsCollectingJunitFiles": false,
-      "BranchName": "br_padv_builtin_task_CollectMetrics_EVModeSelection",
+      "BranchName": "br_ModelMaintainability_EVModeSelection",
       "DownloadBranchName": "",
       "MergingSettings": []
     }
   },
   "Branches": {
-    "br_padv_builtin_task_CollectMetrics_EVModeSelection": {
-      "Name": "br_padv_builtin_task_CollectMetrics_EVModeSelection",
+    "br_ModelMaintainability_EVModeSelection": {
+      "Name": "br_ModelMaintainability_EVModeSelection",
       "PredecessorBranchesNames": [],
       "AllPredecessorBranchesNames": [],
       "SuccessorBranchesNames": [],
       "OutputsPaths": [
         "PA_Results/EVModeSelection/metrics",
         "derived",
-        "PA_Results/EVModeSelection/webview",
         "PA_Results/EVModeSelection/model_standards_results",
-        "PA_Results/EVModeSelection/findAcrossModelClones",
-        "PA_Results/EVModeSelection/findLibraryClones",
-        "PA_Results/EVModeSelection/system_design_description",
         "PA_Results/test_results",
         "Code"
       ],
       "JobsNames": [
-        "padv_builtin_task_CollectMetrics_EVModeSelection",
-        "padv_builtin_task_GenerateSimulinkWebView_EVModeSelection",
-        "padv_builtin_task_RunModelStandards_EVModeSelection",
-        "FindAcrossModelClones_EVModeSelection",
-        "FindLibraryClones_EVModeSelection",
-        "padv_builtin_task_GenerateSDDReport_EVModeSelection",
-        "padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MIL_TC1",
-        "padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MILvsSIL_TC1",
-        "padv_builtin_task_MergeTestResults_EVModeSelection",
+        "ModelMaintainability_EVModeSelection",
+        "ModelingStandards_EVModeSelection",
+        "Run_Tests_EVModeSelection_EVModeSelection_MIL_TC1",
+        "Run_Tests_EVModeSelection_EVModeSelection_MILvsSIL_TC1",
+        "MergeTestResults_EVModeSelection",
         "ModelTestingMetrics_EVModeSelection",
-        "padv_builtin_task_GenerateCode_EVModeSelection"
+        "GenerateCode_EVModeSelection"
       ],
       "Level": 0
     }
   },
   "Stages": {
     "Name": "Stage_1",
-    "BranchesNames": "br_padv_builtin_task_CollectMetrics_EVModeSelection",
+    "BranchesNames": "br_ModelMaintainability_EVModeSelection",
     "Level": 0,
     "HasParallelBranches": false
   },
   "OutputsPaths": [
     "Code",
-    "PA_Results/EVModeSelection/findAcrossModelClones",
-    "PA_Results/EVModeSelection/findLibraryClones",
     "PA_Results/EVModeSelection/metrics",
     "PA_Results/EVModeSelection/model_standards_results",
-    "PA_Results/EVModeSelection/system_design_description",
-    "PA_Results/EVModeSelection/webview",
     "PA_Results/test_results",
     "derived",
     "$PROJECTROOT/PA_Results/Report"

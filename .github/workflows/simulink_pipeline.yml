@@ -36,91 +36,59 @@ jobs:
           name: workflow_generated_files
           path: ${{env.MW_RELATIVE_PROJECT_PATH}}${{env.MW_PIPELINE_GEN_DIRECTORY}}/
   
-  padv_builtin_task_CollectMetrics_EVModeSelection:
+  ModelMaintainability_EVModeSelection:
     needs: [build_files]
     if: always() && !cancelled()
     uses: ./.github/workflows/generic-job.yml
     secrets: inherit
     with:
-      job-name: padv_builtin_task_CollectMetrics_EVModeSelection 
+      job-name: ModelMaintainability_EVModeSelection 
   
-  padv_builtin_task_GenerateSimulinkWebView_EVModeSelection:
-    needs: [padv_builtin_task_CollectMetrics_EVModeSelection]
+  ModelingStandards_EVModeSelection:
+    needs: [ModelMaintainability_EVModeSelection]
     if: always() && !cancelled()
     uses: ./.github/workflows/generic-job.yml
     secrets: inherit
     with:
-      job-name: padv_builtin_task_GenerateSimulinkWebView_EVModeSelection 
+      job-name: ModelingStandards_EVModeSelection 
   
-  padv_builtin_task_RunModelStandards_EVModeSelection:
-    needs: [padv_builtin_task_GenerateSimulinkWebView_EVModeSelection]
+  Run_Tests_EVModeSelection_EVModeSelection_MIL_TC1:
+    needs: [ModelingStandards_EVModeSelection]
     if: always() && !cancelled()
     uses: ./.github/workflows/generic-job.yml
     secrets: inherit
     with:
-      job-name: padv_builtin_task_RunModelStandards_EVModeSelection 
+      job-name: Run_Tests_EVModeSelection_EVModeSelection_MIL_TC1 
   
-  FindAcrossModelClones_EVModeSelection:
-    needs: [padv_builtin_task_RunModelStandards_EVModeSelection]
+  Run_Tests_EVModeSelection_EVModeSelection_MILvsSIL_TC1:
+    needs: [Run_Tests_EVModeSelection_EVModeSelection_MIL_TC1]
     if: always() && !cancelled()
     uses: ./.github/workflows/generic-job.yml
     secrets: inherit
     with:
-      job-name: FindAcrossModelClones_EVModeSelection 
+      job-name: Run_Tests_EVModeSelection_EVModeSelection_MILvsSIL_TC1 
   
-  FindLibraryClones_EVModeSelection:
-    needs: [FindAcrossModelClones_EVModeSelection]
+  MergeTestResults_EVModeSelection:
+    needs: [Run_Tests_EVModeSelection_EVModeSelection_MILvsSIL_TC1]
     if: always() && !cancelled()
     uses: ./.github/workflows/generic-job.yml
     secrets: inherit
     with:
-      job-name: FindLibraryClones_EVModeSelection 
-  
-  padv_builtin_task_GenerateSDDReport_EVModeSelection:
-    needs: [FindLibraryClones_EVModeSelection]
-    if: always() && !cancelled()
-    uses: ./.github/workflows/generic-job.yml
-    secrets: inherit
-    with:
-      job-name: padv_builtin_task_GenerateSDDReport_EVModeSelection 
-  
-  padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MIL_TC1:
-    needs: [padv_builtin_task_GenerateSDDReport_EVModeSelection]
-    if: always() && !cancelled()
-    uses: ./.github/workflows/generic-job.yml
-    secrets: inherit
-    with:
-      job-name: padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MIL_TC1 
-  
-  padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MILvsSIL_TC1:
-    needs: [padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MIL_TC1]
-    if: always() && !cancelled()
-    uses: ./.github/workflows/generic-job.yml
-    secrets: inherit
-    with:
-      job-name: padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MILvsSIL_TC1 
-  
-  padv_builtin_task_MergeTestResults_EVModeSelection:
-    needs: [padv_builtin_task_RunTestsPerTestCase_EVModeSelection_EVModeSelection_MILvsSIL_TC1]
-    if: always() && !cancelled()
-    uses: ./.github/workflows/generic-job.yml
-    secrets: inherit
-    with:
-      job-name: padv_builtin_task_MergeTestResults_EVModeSelection 
+      job-name: MergeTestResults_EVModeSelection 
   
   ModelTestingMetrics_EVModeSelection:
-    needs: [padv_builtin_task_MergeTestResults_EVModeSelection]
+    needs: [MergeTestResults_EVModeSelection]
     if: always() && !cancelled()
     uses: ./.github/workflows/generic-job.yml
     secrets: inherit
     with:
       job-name: ModelTestingMetrics_EVModeSelection 
   
-  padv_builtin_task_GenerateCode_EVModeSelection:
+  GenerateCode_EVModeSelection:
     needs: [ModelTestingMetrics_EVModeSelection]
     if: always() && !cancelled()
     uses: ./.github/workflows/generic-job.yml
     secrets: inherit
     with:
-      job-name: padv_builtin_task_GenerateCode_EVModeSelection 
+      job-name: GenerateCode_EVModeSelection 
   
